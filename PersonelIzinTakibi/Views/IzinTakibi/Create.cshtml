@@ -1,0 +1,37 @@
+@model PersonelIzinTakibi.Models.IzinTakibi
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>@ViewData["Title"]</h1>
+@if(ViewBag.Error!=null){
+    <span class="text-danger">@ViewBag.Error</span>
+}
+
+<div>
+    <form asp-action="Create" asp-controller="Ilan" method="post" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label asp-for="personelAd" class="form-label"></label>
+            <input asp-for="personelAd" class="form-control">
+            <span asp-validation-for="personelAd" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="personelSoyad" class="form-label"></label>
+            <input asp-for="personelSoyad" class="form-control">
+            <span asp-validation-for="personelSoyad" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="izin" class="form-label"></label>
+            <input  asp-for="izin" class="form-control">
+            <span asp-validation-for="izin" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Foto" class="form-label"></label>
+            <input type="file" asp-for="Foto" class="form-control">
+            <span asp-validation-for="Foto" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <input type="submit" value="Kaydet" class="btn btn-primary">
+        </div>
+    </form>
+</div>

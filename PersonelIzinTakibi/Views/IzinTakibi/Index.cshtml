@@ -1,0 +1,55 @@
+@using PersonelIzinTakibi.Models
+@model List<IzinTakibi>
+@{
+    ViewData["Title"] = "Index";
+}
+
+<div class="row mb-3">
+    <a asp-action="Create" asp-controller="IzinTakibi" class="btn btn-primary">Yeni Personel oluştur</a>
+</div>
+
+@if(TempData["mesaj"]!=null){
+    <div class="row text-center" style="border-radius: 20px; border:1px solid rgba(0, 68, 255, 0.384); background-color:rgba(30, 86, 189, 0.315); margin-bottom:20px; "> 
+        <h3 class="alert alert info"> Personel Silindi</h3>
+    </div>
+   
+}
+
+@if(Model.Any())
+{
+    <div class="row">
+    @foreach(var item in Model){
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body">
+                    <img src="img/@item.Foto" alt="">
+                    <h3 class="card-title">@item.personelAd @item.personelSoyad</h3>
+                    <p class="card-text">İzin Sayısı = @item.izin</p>
+                    <button class="btn btn-danger" onclick="personelSil(@item.id)">Sil</button>   
+                    <a asp-action="Edit" asp-controller="IzinTakibi" class="btn btn-primary" asp-route-id=@item.id> Düzenle</a>
+                </div>
+            </div>
+        </div>
+    
+    }
+    </div>
+}else{
+    <div class="row">
+        Personel Yok
+    </div>
+}
+
+
+@section Scripts{
+    <script>
+        function personelSil(x){
+            var sonuc=confirm("Silmek istediğinize emin misiniz?");
+            if(sonuc){
+                window.location.href="/IzinTakibi/Delete/"+x;
+            }
+        }
+
+    </script>
+
+}
