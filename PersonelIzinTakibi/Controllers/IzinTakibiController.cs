@@ -39,7 +39,7 @@ namespace PersonelIzinTakibi.Controllers
                 if(Foto != null)
                 {
                     var uzanti=Path.GetExtension(Foto.FileName);
-                    var yeniAd=Guid.NewGuid+uzanti;
+                    var yeniAd=Guid.NewGuid().ToString()+uzanti;
                     var yol=Path.Combine(Directory.GetCurrentDirectory(),"wwwroot\\images",yeniAd);
                     if (Foto.ContentType == "image/png" || Foto.ContentType == "image/jpg" || Foto.ContentType == "image/jpeg")
                     {
@@ -67,7 +67,22 @@ namespace PersonelIzinTakibi.Controllers
         }
 
 
+        public IActionResult Delete(int id)
+        {
+            var tarif = _appDbContext.IzinTakibiler.FirstOrDefault(x=>x.id==id);
+            if (tarif != null)
+            {
+                _appDbContext.IzinTakibiler.Remove(tarif);
+                _appDbContext.SaveChanges();
+                TempData["mesaj"]="Personel Silindi";
+            }
+            else
+            {
+                TempData["mesaj"]="Personel Silinemedi";
+            }
 
+            return RedirectToAction("Index","IzinTakibi");
+        }
 
 
 

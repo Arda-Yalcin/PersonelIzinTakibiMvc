@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PersonelIzinTakibi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+906ac437d951d1045c1a40306f2008e3eef70d11")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e2a2a79f9221523ae96b1dad5f4565e79a16f843")]
 [assembly: System.Reflection.AssemblyProductAttribute("PersonelIzinTakibi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PersonelIzinTakibi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

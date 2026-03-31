@@ -18,6 +18,6 @@ namespace PersonelIzinTakibi.Models
         public string personelSoyad { get; set; }
         public int izin { get; set; }
         [Display(Name ="Fotoğraf")]
-        public string Foto{get;set;}
+        public string? Foto{get;set;}
     }
 }

@@ -22,6 +22,13 @@ namespace PersonelIzinTakibi.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Foto")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("izin")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("personelAd")
                         .IsRequired()
                         .HasColumnType("TEXT");
